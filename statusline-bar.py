@@ -7,14 +7,14 @@ green from used to pace when behind; grey after. The blue/orange (or green/grey)
 The percentage is written inside the bar, and the gap to the pace after it (+0.4).
 Pace = share of the window already elapsed (5 hours or 7 days).
 
-Usage: statusline-bar.py <used percent> <reset epoch> [window seconds, default 604800] [width, default 40]
+Usage: statusline-bar.py <used percent> <reset epoch> [window seconds, default 604800] [width, default 20]
 """
 import sys
 import time
 
 used, reset = float(sys.argv[1]), float(sys.argv[2])
 window = float(sys.argv[3]) if len(sys.argv) > 3 else 604800
-WIDTH = int(sys.argv[4]) if len(sys.argv) > 4 else 40
+WIDTH = int(sys.argv[4]) if len(sys.argv) > 4 else 20
 STEPS = 8
 BASE, AHEAD, MARGIN, EMPTY = 25, 208, 40, 242  # 256-colour codes
 

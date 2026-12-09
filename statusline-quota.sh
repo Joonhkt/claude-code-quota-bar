@@ -24,15 +24,15 @@ FIVE=$(part "5h" "$(field .rate_limits.five_hour.used_percentage)" "$(field .rat
 WEEK=$(part "Week" "$(field .rate_limits.seven_day.used_percentage)" "$(field .rate_limits.seven_day.resets_at)" '+%a %d %H:%M' 1)
 
 # Bars: filled with the percentage written inside, pace edge, gap after it.
-# 5-hour bar (20 cells, pace over 5 hours) then weekly bar (40 cells, pace over 7 days).
+# 5-hour bar (10 cells, pace over 5 hours) then weekly bar (20 cells, pace over 7 days).
 FPCT=$(field .rate_limits.five_hour.used_percentage); FRES=$(field .rate_limits.five_hour.resets_at)
 if [ -n "$FPCT" ] && [ -n "$FRES" ]; then
-    BAR=$(timeout 1 python3 -I "$(dirname "$0")/statusline-bar.py" "$FPCT" "$FRES" 18000 20 2>/dev/null)
+    BAR=$(timeout 1 python3 -I "$(dirname "$0")/statusline-bar.py" "$FPCT" "$FRES" 18000 10 2>/dev/null)
     [ -n "$BAR" ] && FIVE="5h $BAR $(date -d "@$FRES" '+%H:%M')"
 fi
 WPCT=$(field .rate_limits.seven_day.used_percentage); WRES=$(field .rate_limits.seven_day.resets_at)
 if [ -n "$WPCT" ] && [ -n "$WRES" ]; then
-    BAR=$(timeout 1 python3 -I "$(dirname "$0")/statusline-bar.py" "$WPCT" "$WRES" 604800 40 2>/dev/null)
+    BAR=$(timeout 1 python3 -I "$(dirname "$0")/statusline-bar.py" "$WPCT" "$WRES" 604800 20 2>/dev/null)
     [ -n "$BAR" ] && WEEK="Week $BAR $(date -d "@$WRES" '+%a %H:%M')"
 fi
 

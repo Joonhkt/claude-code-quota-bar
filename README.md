@@ -5,7 +5,7 @@ A status line for [Claude Code](https://docs.claude.com/en/docs/claude-code) tha
 Unofficial: this project is not made by Anthropic, nor affiliated with or endorsed by it.
 
 ```
-Opus 5.5 · 5h ▕████31 %░░░░▏ -29.0 14:34 · Fable ▮▮▮▮▯ 77 % (12:31) · Week ▕██████████████98 %███▌▏ +4.2 Thu 23:00
+Opus 5.5 · 5h ▕███31 %░░░▏ -29.0 14:34 · Fable ▮▮▮▮▯ 77 % (12:31) · Week ▕████████98 %███████▌▏ +4.2 Thu 23:00
 3 agents · 12/20 · done 14h05 | Tests 2/5 · Docs 4/4 · Build 6/11
 ```
 
@@ -16,10 +16,10 @@ In the terminal the bars are coloured (see below): the percentage is written ins
 | Part | Meaning |
 |---|---|
 | Model | The current model, for example `Opus`. |
-| **5h bar** | The 5-hour limit, drawn as a 20-cell bar with its pace over the 5 hours, the gap, and its reset time. |
+| **5h bar** | The 5-hour limit, drawn as a 10-cell bar with its pace over the 5 hours, the gap, and its reset time. |
 | Fable (optional) | The Fable limit, `Fable ▮▮▮▮▯ 77 % (12:31)` (time of the last reading), when installed with `--fable`. Any other model with its own limit is shown the same way. Without the option, nothing about Fable is read or shown. |
 | **Other limits** | Any other limit Claude Code reports (hourly, daily, …) appears on its own, with its reset time. |
-| **Week bar** | The weekly limit, drawn as a 40-cell bar with its pace over the 7 days, the gap, and its reset day and time. |
+| **Week bar** | The weekly limit, drawn as a 20-cell bar with its pace over the 7 days, the gap, and its reset day and time. |
 | **Gap** | Shown after each bar: `+4.2` means ahead of an even pace (orange), `-29.0` means you have margin left (green). |
 | Agents line (optional) | A second line, `3 agents · 12/20 · done 14h05 \| Tests 2/5 · Docs 4/4 · Build 6/11`: running agents and their progress, when installed with `--agents`. |
 
