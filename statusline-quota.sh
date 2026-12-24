@@ -5,6 +5,22 @@
 input=$(cat)
 field() { echo "$input" | jq -r "$1 // empty"; }
 
+# Saves the limits to ~/.cache/claude-quota/quota.json, so that scripts and agents can read them.
+# Written only when this session's figures change: an idle session never overwrites newer figures.
+save_quota() {
+    local dir=~/.cache/claude-quota limits session seen tmp
+    limits=$(echo "$input" | jq -cS '.rate_limits // empty | select(. != {})' 2>/dev/null)
+    [ -z "$limits" ] && return
+    session=$(field .session_id | tr -cd 'A-Za-z0-9-')
+    seen="$dir/seen-${session:-unknown}.json"
+    [ "$limits" = "$(cat "$seen" 2>/dev/null)" ] && return
+    (umask 077; mkdir -p "$dir") && tmp=$(mktemp "$dir/.tmp.XXXXXX") || return
+    echo "$limits" | jq -c --argjson now "$(date +%s)" '{saved_at: $now} + .' > "$tmp" && mv "$tmp" "$dir/quota.json" && echo "$limits" > "$seen"
+    rm -f "$tmp"
+    find "$dir" -name 'seen-*.json' -mtime +8 -delete
+}
+save_quota 2>/dev/null
+
 color() {
     local p=$1
     if [ "$p" -ge 90 ]; then printf '\033[31m'; elif [ "$p" -ge 70 ]; then printf '\033[33m'; else printf '\033[32m'; fi

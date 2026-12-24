@@ -51,6 +51,17 @@ The install script does three things:
 - it sets `statusLine` in `~/.claude/settings.json`, after saving a dated backup;
 - it sets a refresh every 60 seconds.
 
+## Read the quota from a script
+
+The status line saves the limits it receives to `~/.cache/claude-quota/quota.json` (percentages and reset times only), so a script or an agent can read them:
+
+```bash
+jq -r '"\(.seven_day.used_percentage) % of the week, saved at \(.saved_at | strflocaltime("%H:%M"))"' ~/.cache/claude-quota/quota.json
+```
+
+- `saved_at` is the last time the figures changed.
+- With several sessions open, the file holds the latest figures; an idle session does not overwrite them.
+
 ## About `--fable` (`--per-model`)
 
 `quota-usage.sh` reads your Claude Code login token (`~/.claude/.credentials.json`) to ask the account usage endpoint for per-model limits, at most every 5 minutes. It writes only percentages and reset dates to `~/.cache/claude-usage.json`, never the token.
@@ -74,7 +85,7 @@ One [Claude Code skill](https://docs.claude.com/en/docs/claude-code/skills) in [
 
 | Skill | What it does |
 |---|---|
-| [`quota-pacing`](skills/quota-pacing/SKILL.md) | Before launching agents or a long job, reads the quota (status line `rate_limits`, or `~/.cache/claude-usage.json`), compares weekly use to the pace, slows down when ahead (fewer agents, cheaper model), tells you around 95 % and suggests waiting for the reset, and never silently stops work in progress. |
+| [`quota-pacing`](skills/quota-pacing/SKILL.md) | Before launching agents or a long job, reads the quota (`~/.cache/claude-quota/quota.json`), compares weekly use to the pace, slows down when ahead (fewer agents, cheaper model), tells you around 95 % and suggests waiting for the reset, and never silently stops work in progress. |
 
 Install:
 
@@ -85,7 +96,7 @@ mkdir -p ~/.claude/skills && cp -r skills/* ~/.claude/skills/
 ## Uninstall
 
 1. Remove the `statusLine` key from `~/.claude/settings.json`, or restore the `settings.json.before-statusline-…` backup.
-2. Delete `~/.claude/statusline/`.
+2. Delete `~/.claude/statusline/` and `~/.cache/claude-quota/`.
 
 ## Licence
 
